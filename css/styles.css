@@ -51,6 +51,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--cafe); color: var(--crema); padding: 10px 16px; border-radius: 999px; }
 .skip:focus { top: 12px; }
 :focus-visible { outline: 3px solid var(--cafe); outline-offset: 3px; border-radius: 10px; }
+[tabindex="-1"]:focus { outline: none; }
 .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 .center { text-align: center; }
 
@@ -90,17 +91,17 @@ ul { margin: 0; padding: 0; list-style: none; }
 @keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
 .nav ul { display: grid; gap: 2px; }
 .nav a {
-  position: relative; display: flex; align-items: center; min-height: 48px; padding: 0 18px;
+  position: relative; white-space: nowrap; display: flex; align-items: center; min-height: 48px; padding: 0 18px;
   font-family: var(--f-title); font-weight: 800; font-size: 22px; text-decoration: none; border-radius: 999px;
   transition: background-color .15s;
 }
 .nav a:hover { background: var(--rosa-suave); }
 .nav a[aria-current="page"] { background: var(--rosa); }
-.nav .rays { position: absolute; width: 30px; height: 30px; left: -26px; top: -8px; opacity: 0; transform: scale(.4) rotate(-20deg); transition: .25s var(--ease); }
+.nav .rays { position: absolute; width: 26px; height: 26px; left: -12px; top: -10px; opacity: 0; transform: scale(.4) rotate(-20deg); transition: .25s var(--ease); }
 .nav a[aria-current="page"] .rays { opacity: 1; transform: none; }
 
 .cart-btn {
-  position: relative; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  position: relative; margin-left: auto; display: inline-flex; white-space: nowrap; align-items: center; justify-content: center; gap: 8px;
   min-width: 48px; min-height: 48px; padding: 0 12px; border-radius: 999px; background: var(--cafe); color: var(--durazno);
   font-family: var(--f-title); font-weight: 800; font-size: 20px; text-decoration: none; transition: transform .15s var(--ease);
 }
@@ -154,12 +155,10 @@ main { flex: 1; position: relative; z-index: 1; outline: none; }
 .hero-car { order: -1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .hero-car .car-track { padding: 0; gap: 0; }
 .slide { width: 100%; display: grid; justify-items: center; gap: 10px; margin: 0; }
-.slide img { width: min(100%, 360px); aspect-ratio: 789 / 900; object-fit: contain; filter: drop-shadow(0 22px 22px rgba(75, 27, 15, .22)); }
+.slide img { width: 100%; height: clamp(280px, 62vw, 380px); object-fit: contain; filter: drop-shadow(0 22px 22px rgba(75, 27, 15, .22)); }
 .slide figcaption { font-family: var(--f-title); font-weight: 800; font-size: 18px; background: var(--durazno-claro); padding: 4px 18px; border-radius: 999px; }
 .slide figcaption small { font: 400 13px var(--f-body); color: var(--cafe-medio); margin-left: 6px; }
-.dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
-.dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--durazno); transition: .2s; }
-.dots span.on { background: var(--coral); width: 26px; border-radius: 999px; }
+.dots { text-align: center; margin-top: 10px; font-size: 14px; color: var(--cafe-medio); font-variant-numeric: tabular-nums; }
 
 /* =========================================================
    2. MENÚ
@@ -228,6 +227,7 @@ main { flex: 1; position: relative; z-index: 1; outline: none; }
 /* =========================================================
    4. CONTACTO
    ========================================================= */
+.v-contacto, .v-pedido, .v-nosotros { overflow-x: clip; }
 .con { display: grid; gap: 20px; }
 .con-form { position: relative; z-index: 2; }
 #form { display: grid; gap: 6px; }
@@ -316,9 +316,9 @@ main { flex: 1; position: relative; z-index: 1; outline: none; }
 .toast b { color: var(--amarillo); }
 
 /* =========================================================
-   TABLET ≥ 760px
+   TABLET / LAPTOP ≥ 900px
    ========================================================= */
-@media (min-width: 760px) {
+@media (min-width: 900px) {
   .wrap { padding: 0 40px; }
   .hdr { position: relative; }
   .hdr-in { padding: 14px 32px; min-height: 130px; gap: 20px; }
@@ -387,8 +387,7 @@ main { flex: 1; position: relative; z-index: 1; outline: none; }
   .v-inicio { padding-top: 0; }
   .hero { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 30px; }
   .hero-txt { padding-top: 40px; }
-  .hero-car { margin-top: -95px; }
-  .slide img { width: min(100%, 520px); }
+  .slide img { height: clamp(420px, 52vh, 540px); }
   .rays-lg { left: -0.75em; }
 
   .fcard { width: 240px; }
@@ -399,13 +398,163 @@ main { flex: 1; position: relative; z-index: 1; outline: none; }
   .nos-img img { max-width: 560px; margin-left: -4%; }
   .nos-txt { padding-right: 80px; }
   .con { gap: 60px; }
-  .con-img { max-width: 560px; margin-top: -150px; margin-right: -80px; }
+  .con-img { max-width: 520px; margin-top: 0; }
   .ped-deco { width: 300px; bottom: -90px; }
 }
 
-@media (min-width: 1440px) {
-  .con-img { margin-right: -140px; }
+
+/* =========================================================
+   ESCRITORIO: tamaños que crecen con la pantalla (1100px → 1920px+)
+   ========================================================= */
+@media (min-width: 1100px) {
+  body { font-size: clamp(17px, 1.2vw, 22px); }
+  .wrap { max-width: min(92vw, 1640px); padding: 0 clamp(40px, 3.5vw, 72px); }
+
+  /* Header */
+  .hdr-in { max-width: none; min-height: clamp(200px, 13vw, 250px); padding: 12px clamp(50px, 4vw, 90px); }
+  .logo img { height: clamp(180px, 12vw, 228px); }
+  .nav { margin-top: clamp(46px, 3.4vw, 62px); }
+  .nav ul { gap: clamp(20px, 2vw, 40px); }
+  .nav a { font-size: clamp(23px, 1.65vw, 32px); min-height: clamp(48px, 3.2vw, 60px); padding: 0 clamp(16px, 1.2vw, 24px); }
+  .nav .rays { width: clamp(32px, 2.4vw, 44px); height: clamp(32px, 2.4vw, 44px); left: clamp(-40px, -2.2vw, -28px); }
+  .cart-btn { margin-top: clamp(46px, 3.4vw, 62px); font-size: clamp(23px, 1.65vw, 32px); min-height: clamp(50px, 3.4vw, 62px); padding: 0 clamp(22px, 1.6vw, 32px); gap: 12px; }
+  .cart-btn svg { width: clamp(26px, 1.8vw, 34px); height: clamp(26px, 1.8vw, 34px); }
+  .badge { min-width: 34px; height: 34px; font-size: 19px; line-height: 34px; top: -14px; right: -14px; }
+
+  /* Botones */
+  .btn { font-size: clamp(20px, 1.4vw, 26px); min-height: clamp(56px, 3.8vw, 68px); padding: 0 clamp(30px, 2.2vw, 44px); gap: 12px; }
+  .btn svg { width: 32px; height: 26px; }
+  .btn-dark { font-size: clamp(24px, 1.7vw, 32px); }
+  .arrow { width: clamp(64px, 4.4vw, 84px); height: clamp(64px, 4.4vw, 84px); }
+  .arrow svg { width: 40%; height: 40%; }
+  .hero-car .arrow { width: clamp(64px, 4.4vw, 84px); height: clamp(64px, 4.4vw, 84px); }
+
+  /* Inicio */
+  .view { padding: clamp(44px, 3vw, 64px) 0 clamp(60px, 4vw, 90px); }
+  .t-xl { font-size: clamp(68px, 5.8vw, 116px); }
+  .hero-txt { gap: clamp(28px, 2.4vw, 48px); }
+  .values { max-width: clamp(560px, 36vw, 720px); }
+  .values li { font-size: clamp(18px, 1.25vw, 24px); gap: 10px; padding: 0 16px; }
+  .values svg { width: clamp(56px, 3.8vw, 76px); height: clamp(56px, 3.8vw, 76px); }
+  .slide img { height: clamp(460px, 64vh, 760px); }
+  .slide figcaption { font-size: clamp(20px, 1.4vw, 26px); padding: 6px 24px; }
+  .slide figcaption small { font-size: clamp(15px, 1vw, 18px); }
+  .dots { font-size: clamp(16px, 1vw, 19px); }
+
+  /* Menú */
+  .t-lg, .v-menu .t-lg { font-size: clamp(46px, 3.6vw, 70px); }
+  .hint { font-size: clamp(18px, 1.25vw, 24px); }
+  .fcard { width: clamp(250px, 16vw, 320px); border-width: 5px; }
+  .fcard .name { font-size: clamp(19px, 1.3vw, 24px); padding: 6px 24px; margin-top: -22px; }
+  .fcard .num { width: 38px; height: 38px; font-size: 20px; line-height: 38px; top: 12px; right: 12px; }
+  .fcard .tag { font-size: 15px; padding: 4px 12px; }
+  .scard { width: clamp(190px, 12vw, 240px); padding: 20px 14px 22px; border-width: 5px; gap: 4px; }
+  .scard svg { width: clamp(70px, 4.6vw, 92px); height: clamp(78px, 5vw, 100px); }
+  .scard b { font-size: clamp(24px, 1.7vw, 32px); }
+  .scard span { font-size: clamp(16px, 1.1vw, 20px); }
+  .scard .price { font-size: clamp(30px, 2.1vw, 40px); }
+  .car-track { gap: clamp(18px, 1.4vw, 28px); }
+  .sel { font-size: clamp(17px, 1.15vw, 22px); }
+  .act-btns { gap: 18px; }
+  .act-btns .btn { font-size: clamp(20px, 1.4vw, 26px); padding: 0 clamp(30px, 2.2vw, 44px); gap: 12px; }
+  .act-btns .btn svg { width: 32px; height: 26px; }
+
+  /* Nosotros */
+  .nos-img img { max-width: clamp(560px, 40vw, 820px); }
+  .nos-txt { gap: clamp(40px, 3.4vw, 64px); padding: 40px clamp(80px, 6vw, 140px) 70px 20px; }
+  .label { font-size: clamp(28px, 2vw, 40px); padding: 8px 40px; }
+  .nos-txt p { font-size: clamp(20px, 1.45vw, 28px); max-width: 52ch; }
+
+  /* Contacto */
+  .con { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(60px, 5vw, 120px); }
+  #form { gap: 10px; }
+  .row2 { gap: clamp(24px, 2vw, 40px); }
+  .field label { font-size: clamp(22px, 1.5vw, 28px); }
+  .field input, .field textarea { font-size: clamp(18px, 1.2vw, 22px); padding: 16px 18px; border-width: 4px; border-radius: 20px; }
+  .field textarea { min-height: clamp(200px, 14vw, 280px); }
+  .field .err { font-size: clamp(15px, 1vw, 18px); }
+  #form .btn { min-width: 180px; }
+  .con-img { max-width: clamp(480px, 32vw, 680px); margin-right: 0; }
+  .ok svg { width: 96px; height: 96px; }
+
+  /* Mi pedido */
+  .ped { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(40px, 4vw, 100px); }
+  .item { grid-template-columns: clamp(160px, 10.5vw, 210px) minmax(0, 1fr); gap: 12px; padding: 16px 0; }
+  .item .body { padding: 18px 18px 18px 28px; gap: 18px; }
+  .item .info b { font-size: clamp(24px, 1.7vw, 32px); }
+  .item .info span { font-size: clamp(19px, 1.3vw, 24px); }
+  .item .price { font-size: clamp(42px, 3vw, 58px); padding-left: 28px; }
+  .del { width: 60px; height: 64px; }
+  .del svg { width: 36px; height: 44px; }
+  .tot-t { font-size: clamp(28px, 2.15vw, 44px); white-space: nowrap; }
+  .tot-t .rays { width: 46px; height: 46px; }
+  .amount { font-size: clamp(84px, 6vw, 120px); }
+  .total { gap: 30px; padding-top: 30px; }
+  .total .btn { min-width: clamp(320px, 22vw, 420px); font-size: clamp(22px, 1.5vw, 28px); }
+  .ped-deco { width: clamp(300px, 20vw, 420px); }
+  .empty { padding: 70px 30px; }
+
+  /* Confirmación */
+  .okbox { max-width: 900px; gap: 22px; }
+  .okbox > svg { width: 120px; height: 120px; }
+  .okbox p { font-size: clamp(20px, 1.4vw, 26px); }
+  .okbox .note { font-size: clamp(16px, 1vw, 19px); }
+
+  /* Footer */
+  .ftr-in { max-width: none; padding: clamp(26px, 2vw, 40px) clamp(80px, 5vw, 120px); gap: clamp(34px, 2.6vw, 56px); }
+  .social { gap: clamp(20px, 1.6vw, 32px); }
+  .social a { width: clamp(56px, 3.6vw, 70px); height: clamp(56px, 3.6vw, 70px); }
+  .social svg { width: 100%; height: 100%; }
+  .vline { height: clamp(70px, 4.8vw, 96px); width: 3px; }
+  .loc { font-size: clamp(24px, 1.7vw, 32px); gap: 16px; }
+  .loc svg { width: clamp(32px, 2.2vw, 42px); height: clamp(40px, 2.8vw, 52px); }
+  .toast { font-size: 18px; padding: 14px 26px; }
 }
+
+/* ---------- Celulares chicos (≤ 480px) ---------- */
+@media (max-width: 480px) {
+  .wrap { padding: 0 16px; }
+  .item { grid-template-columns: 82px minmax(0, 1fr); }
+  .item .body { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 10px 6px 10px 12px; }
+  .item .info { grid-column: 1; grid-row: 1; }
+  .item .info b { font-size: 16px; }
+  .item .info span { font-size: 14px; }
+  .item .price { grid-column: 1; grid-row: 2; border-left: 0; padding-left: 0; font-size: 22px; }
+  .del { grid-column: 2; grid-row: 1 / 3; }
+  .total { padding-left: 16px; padding-right: 16px; margin: 0 -16px -48px; }
+  .total { grid-template-columns: minmax(0, 1fr) auto; }
+  .tot-t { grid-column: 1 / -1; font-size: 15px; }
+  .amount { grid-column: 1; font-size: 28px; }
+  .total .btn { grid-column: 2; grid-row: 2; padding: 0 16px; font-size: 15px; min-height: 46px; }
+  .actions { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+  .car-row { margin-left: -16px; margin-right: -16px; }
+  .car-row .car-track { padding-left: 16px; padding-right: 16px; scroll-padding: 0 16px; }
+  .fcard { width: 150px; }
+  .scard { width: 136px; }
+  .slide figcaption { font-size: 16px; text-align: center; }
+  .values li { font-size: 14px; padding: 0 4px; }
+  .values svg { width: 36px; height: 36px; }
+  .label { font-size: 21px; }
+  .nos-txt p { font-size: 16px; }
+}
+
+/* ---------- Laptop chica (900px – 1099px) ---------- */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .hdr-in { padding: 14px 24px; gap: 12px; }
+  .logo img { height: 96px; }
+  .nav ul { gap: 2px; }
+  .nav a { font-size: 18px; padding: 0 12px; }
+  .cart-btn { font-size: 18px; padding: 0 16px; }
+  .nos-txt p { font-size: 18px; }
+  .ped { grid-template-columns: 1fr; max-width: 820px; }
+  .total { padding-top: 10px; }
+  .ped-deco { width: 200px; }
+}
+
+/* ---------- Pantallas muy grandes (2K, 4K) ---------- */
+@media (min-width: 2200px) { body { zoom: 1.25; } }
+@media (min-width: 2800px) { body { zoom: 1.5; } }
+@media (min-width: 3400px) { body { zoom: 1.9; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

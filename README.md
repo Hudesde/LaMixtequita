@@ -29,7 +29,7 @@ img/              logo, favicon y fotos por formato (bola, cono, copa, vaso, ext
 
 - **Sabores, tamaños y precios:** arriba de `js/app.js`, en `FLAVORS` y `SIZES`.
 - **Agregar un sabor con foto:** guarda la foto como `img/bola/<id>.webp` (y opcional `img/cono/`, `img/copa/`, `img/vaso/`) y agrega `{ id: '<id>', n: 'Nombre', fotos: ['bola', ...] }` a `FLAVORS`.
-- **Mezcal:** todavía no tiene fotos. Hay que agregar `img/bola/mezcal.webp`, `img/cono/mezcal.webp`, `img/copa/mezcal.webp` y `img/vaso/mezcal.webp`, y en `FLAVORS` cambiar `fotos: []` por `fotos: ['bola', 'cono', 'copa', 'vaso']`.
+- **Sabores actuales:** Nopal, Mezcal, Pitaya, Mandarina (sin foto de bola: en el menú usa la del vaso), Pitahaya, Chocolate, Quelite, Guanábana, Nanche rojo y Cempasúchil (temporada).
 - **Redes sociales:** enlaces del `<footer>` en `index.html`.
 
 ## Probar en tu computadora

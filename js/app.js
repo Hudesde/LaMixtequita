@@ -7,9 +7,9 @@
   // Fotos disponibles por sabor (carpetas img/bola, img/cono, img/copa, img/vaso)
   const FLAVORS = [
     { id: 'nopal', n: 'Nopal', fotos: ['bola', 'cono', 'copa', 'vaso'] },
-    { id: 'mezcal', n: 'Mezcal', fotos: [] },               // sin foto: se muestra un placeholder
+    { id: 'mezcal', n: 'Mezcal', fotos: ['bola', 'cono', 'copa', 'vaso'] },
     { id: 'pitaya', n: 'Pitaya', fotos: ['bola', 'cono', 'copa', 'vaso'] },
-    { id: 'mandarina', n: 'Mandarina', fotos: ['bola', 'cono', 'copa', 'vaso'] },
+    { id: 'mandarina', n: 'Mandarina', fotos: ['vaso', 'cono', 'copa'] },  // sin foto de bola: en el menú se muestra el vaso
     { id: 'pitahaya', n: 'Pitahaya', fotos: ['bola', 'cono', 'copa', 'vaso'] },
     { id: 'chocolate', n: 'Chocolate', fotos: ['bola', 'cono', 'copa', 'vaso'] },
     { id: 'quelite', n: 'Quelite', fotos: ['bola', 'cono', 'copa', 'vaso'] },
@@ -24,7 +24,18 @@
     { id: 'copa', n: 'Copa', d: '220 ml · vidrio', p: 55, max: 1, tipo: 'copa', label: 'Copa', color: '#D6336C' },
     { id: 'cono', n: 'Cono', d: '220 ml', p: 55, max: 1, tipo: 'cono', label: 'Cono', color: '#EF7E90' }
   ];
-  const HERO = ['cempasuchil', 'nopal', 'pitaya', 'mandarina', 'chocolate', 'guanabana', 'pitahaya', 'quelite', 'nanche'];
+  // Carrusel de Inicio: todas las fotos de vaso, cono y copa, alternando formato y sabor
+  const TIPO_N = { vaso: 'Vaso', cono: 'Cono', copa: 'Copa' };
+  const HERO = (() => {
+    const ids = ['nopal', 'pitaya', 'mandarina', 'mezcal', 'chocolate', 'guanabana', 'pitahaya', 'quelite', 'nanche'];
+    const out = [{ id: 'cempasuchil', tipo: 'vaso' }];
+    ids.forEach((_, k) => {
+      out.push({ id: ids[k], tipo: 'vaso' });
+      out.push({ id: ids[(k + 3) % ids.length], tipo: 'cono' });
+      out.push({ id: ids[(k + 5) % ids.length], tipo: 'copa' });
+    });
+    return out;
+  })();
   const SEED = [
     { size: 'cono', flavors: ['nopal'] },
     { size: 'copa', flavors: ['pitaya'] },
@@ -60,6 +71,7 @@
   };
   let uid = 1;
   let cart = store.get('lm-cart', null);
+  if (Array.isArray(cart)) cart = cart.filter(i => sz(i.size) && i.flavors?.length && i.flavors.every(fl));
   if (!Array.isArray(cart)) cart = SEED.map(i => ({ ...i, uid: uid++ }));
   else uid = cart.reduce((m, i) => Math.max(m, i.uid || 0), 0) + 1;
   const save = () => store.set('lm-cart', cart);
@@ -141,25 +153,31 @@
 
   /* ---------- 1. Inicio: carrusel de productos ---------- */
   const heroTrack = $('#heroTrack'), dotsEl = $('#heroDots');
-  heroTrack.innerHTML = HERO.map((id, i) => {
-    const f = fl(id);
-    return `<figure class="slide" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${HERO.length}: ${esc(f.n)}">
-      <img src="img/vaso/${id}.webp" alt="Vaso de nieve de ${esc(f.n.toLowerCase())} de La Mixtequita" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} width="789" height="900">
-      <figcaption>${esc(f.n)}${f.tag ? `<small>${esc(f.tag)}</small>` : ''}</figcaption></figure>`;
+  heroTrack.innerHTML = HERO.map(({ id, tipo }, i) => {
+    const f = fl(id), what = `${TIPO_N[tipo]} de ${f.n.toLowerCase()}`;
+    return `<figure class="slide slide-${tipo}" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${HERO.length}: ${esc(what)}">
+      <img src="img/${tipo}/${id}.webp" alt="${esc(what)} de La Mixtequita" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>
+      <figcaption>${esc(TIPO_N[tipo])} · ${esc(f.n)}${f.tag ? `<small>${esc(f.tag)}</small>` : ''}</figcaption></figure>`;
   }).join('');
-  dotsEl.innerHTML = HERO.map(() => '<span></span>').join('');
   function heroDots() {
     const i = Math.round(heroTrack.scrollLeft / Math.max(heroTrack.clientWidth, 1));
-    $$('span', dotsEl).forEach((d, k) => d.classList.toggle('on', k === i));
+    dotsEl.textContent = `${Math.min(i + 1, HERO.length)} / ${HERO.length}`;
   }
   heroDots();
 
   /* ---------- 2. Menú ---------- */
   const state = { size: null, flavors: [] };
+  // La foto de cada sabor cambia según el tamaño elegido: bola, vaso, copa o cono
+  function cardImg(f, tipo) {
+    const t = f.fotos.includes(tipo) ? tipo : (f.fotos.includes('bola') ? 'bola' : (f.fotos[0] || tipo));
+    const alt = (t === 'bola' ? 'Bola de nieve de ' : TIPO_N[t] + ' de nieve de ') + f.n.toLowerCase();
+    return imgOrPh(f.id, t, alt);
+  }
+  let shownTipo = 'bola';
   const flavorsEl = $('#flavors'), sizesEl = $('#sizes');
   flavorsEl.innerHTML = FLAVORS.map(f => `
     <button class="fcard" type="button" data-id="${f.id}" aria-pressed="false">
-      <span class="ph-box">${imgOrPh(f.id, f.fotos.includes('bola') ? 'bola' : (f.fotos[0] || 'bola'), 'Nieve de ' + f.n.toLowerCase())}</span>
+      <span class="ph-box">${cardImg(f, 'bola')}</span>
       <span class="name">${esc(f.n)}</span>
       ${f.tag ? `<span class="tag">${esc(f.tag)}</span>` : ''}
       <span class="num" aria-hidden="true"></span>
@@ -172,6 +190,11 @@
 
   function syncMenu() {
     const s = sz(state.size);
+    const tipo = s ? s.tipo : 'bola';
+    if (tipo !== shownTipo) {
+      shownTipo = tipo;
+      $$('.fcard', flavorsEl).forEach(b => { $('.ph-box', b).innerHTML = cardImg(fl(b.dataset.id), tipo); });
+    }
     $$('.fcard', flavorsEl).forEach(b => {
       const i = state.flavors.indexOf(b.dataset.id);
       b.setAttribute('aria-pressed', i > -1);
