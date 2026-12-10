@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Mixtequita · Nieves artesanales de la Mixteca</title>
+  <meta name="description" content="La Mixtequita: nieves artesanales de Huajuapan de León, Oaxaca. El sabor de la tierra del sol.">
+  <meta name="theme-color" content="#FBC3CB">
+  <meta property="og:title" content="La Mixtequita · El sabor de la tierra del sol">
+  <meta property="og:description" content="Nieves artesanales con ingredientes naturales de la Mixteca.">
+  <meta property="og:image" content="img/og.png">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fonts/sniglet-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/swis721.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Íconos reutilizables -->
+<svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+  <symbol id="i-rays" viewBox="0 0 60 60"><g fill="none" stroke="#FDC44C" stroke-width="7" stroke-linecap="round"><path d="M38 6 L50 22"/><path d="M8 26 L34 32"/><path d="M8 54 L32 44"/></g></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM1 2v2h2l3.6 7.6-1.4 2.4A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5A1 1 0 0 0 20.4 4H5.2l-.9-2H1Z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 32 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="1.5" y="3" width="20" height="14" rx="2"/><path d="M1.5 8h20M5 13h6"/><path d="M14 20h10l6-5-3-2-5 3h-6"/></g></symbol>
+  <symbol id="i-trash" viewBox="0 0 32 40"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h26M12 9V5h8v4M5 9l2 26a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3l2-26"/><path d="M12 15l1 17M20 15l-1 17M16 15v17"/></g></symbol>
+  <symbol id="i-leaf" viewBox="0 0 48 48"><g fill="none" stroke="#EF7E90" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40C6 22 18 8 42 6c1 22-12 36-34 34Z"/><path d="M8 40 30 18M18 30h8M22 26v-8"/></g></symbol>
+  <symbol id="i-flower" viewBox="0 0 48 48"><g fill="none" stroke="#EB604B" stroke-width="3"><circle cx="24" cy="24" r="5" fill="#FDC44C"/><path d="M24 19c-6-12 6-12 0 0M29 24c12-6 12 6 0 0M24 29c6 12-6 12 0 0M19 24c-12 6-12-6 0 0M28 20c8-10 14-4 2 4M28 28c10 8 4 14-4 2M20 28c-8 10-14 4-2-4M20 20c-10-8-4-14 4-2"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="10" fill="#FDC44C"/><g stroke="#FDC44C" stroke-width="3" stroke-linecap="round"><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9 9l4 4M35 35l4 4M9 39l4-4M35 13l4-4M14 4l2 5M32 39l2 5M4 32l5-2M39 16l5-2M34 4l-2 5M16 39l-2 5M44 32l-5-2M9 16l-5-2"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="currentColor" d="M9 5v14l10-7z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#FDC44C"/><path fill="#4B1B0F" d="M26.5 46V30h5l.8-6h-5.8v-3.8c0-1.7.5-2.9 3-2.9h3.1v-5.3c-.5-.1-2.4-.2-4.6-.2-4.5 0-7.6 2.8-7.6 7.8V24h-5v6h5v16z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 48 48"><g fill="none" stroke="#FDC44C" stroke-width="4"><rect x="5" y="5" width="38" height="38" rx="11"/><circle cx="24" cy="24" r="9"/></g><circle cx="35" cy="13" r="2.6" fill="#FDC44C"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#FDC44C"/><path fill="#4B1B0F" d="M27 11h4.6c.4 3.6 2.6 5.8 6 6.1v4.6a10 10 0 0 1-6-2v8.9c0 5.3-3.9 9.2-8.9 9.2a8.8 8.8 0 0 1-1.6-17.5v4.8a4.2 4.2 0 1 0 5.9 3.8z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 32 40"><path fill="#FDC44C" d="M16 1C8 1 2 7 2 15c0 10 14 24 14 24s14-14 14-24C30 7 24 1 16 1Zm0 20a6 6 0 1 1 0-12 6 6 0 0 1 0 12Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#EF7E90"/><path d="M14 25l7 7 13-15" fill="none" stroke="#4B1B0F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <!-- Ilustraciones de tamaños -->
+  <symbol id="s-vaso" viewBox="0 0 100 110"><path d="M14 44Q14 10 50 8q36 2 36 36Z" fill="currentColor"/><ellipse cx="35" cy="24" rx="9" ry="5" fill="#fff" opacity=".45" transform="rotate(-20 35 24)"/><path d="M8 42h84l-10 60q-1 4-6 4H24q-5 0-6-4Z" fill="#fff" stroke="#803F28" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="72" r="12" fill="#FDC44C"/><path d="M44 72q6-10 12 0q-6 6-12 0z" fill="#EF7E90"/></symbol>
+  <symbol id="s-copa" viewBox="0 0 100 110"><path d="M22 40Q22 8 50 8t28 32Z" fill="currentColor"/><path d="M14 40h72L60 70v26h14v8H26v-8h14V70Z" fill="#fff" stroke="#803F28" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="s-cono" viewBox="0 0 100 110"><path d="M20 42Q18 8 50 6q32 2 30 36Z" fill="currentColor"/><path d="M20 42h60l-26 62q-4 6-8 0Z" fill="#D99052" stroke="#803F28" stroke-width="3" stroke-linejoin="round"/><path d="M30 54l28 26M70 54 42 80M50 44l16 16M50 44 34 60" stroke="#803F28" stroke-width="2" opacity=".6"/></symbol>
+</svg>
+
+<a class="skip" href="#app">Saltar al contenido</a>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="#inicio" aria-label="La Mixtequita, ir a Inicio">
+      <img src="img/logo.webp" width="590" height="640" alt="La Mixtequita">
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <ul>
+        <li><a href="#inicio" data-route="inicio"><svg class="rays" aria-hidden="true"><use href="#i-rays"/></svg>Inicio</a></li>
+        <li><a href="#menu" data-route="menu"><svg class="rays" aria-hidden="true"><use href="#i-rays"/></svg>Menú</a></li>
+        <li><a href="#nosotros" data-route="nosotros"><svg class="rays" aria-hidden="true"><use href="#i-rays"/></svg>Nosotros</a></li>
+        <li><a href="#contacto" data-route="contacto"><svg class="rays" aria-hidden="true"><use href="#i-rays"/></svg>Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="cart-btn" href="#pedido" data-route="pedido" aria-label="Mi pedido">
+      <svg aria-hidden="true"><use href="#i-cart"/></svg><span class="cart-txt">Mi pedido</span>
+      <span class="badge" id="badge" aria-live="polite">0</span>
+    </a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+      <svg aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="app" tabindex="-1">
+
+  <!-- 1. INICIO -->
+  <section class="view v-inicio" data-view="inicio" aria-labelledby="t-inicio">
+    <div class="wrap hero">
+      <div class="hero-txt">
+        <h1 id="t-inicio" class="t-xl" tabindex="-1"><svg class="rays-lg" aria-hidden="true"><use href="#i-rays"/></svg>El sabor de la tierra del sol</h1>
+        <ul class="values">
+          <li><svg aria-hidden="true"><use href="#i-leaf"/></svg>Ingredientes naturales</li>
+          <li><svg aria-hidden="true"><use href="#i-flower"/></svg>Hechos con tradición</li>
+          <li><svg aria-hidden="true"><use href="#i-sun"/></svg>Sabores de la Mixteca</li>
+        </ul>
+        <a class="btn btn-dark" href="#menu">Ver menú</a>
+      </div>
+      <div class="hero-car car" aria-roledescription="carrusel" aria-label="Nuestros productos">
+        <button class="arrow prev" type="button" aria-label="Producto anterior"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <div class="car-track" id="heroTrack" tabindex="0"></div>
+        <button class="arrow next" type="button" aria-label="Producto siguiente"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <div class="dots" id="heroDots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MENÚ -->
+  <section class="view v-menu" data-view="menu" aria-labelledby="t-menu" hidden>
+    <div class="wrap">
+      <h2 id="t-menu" class="t-lg center" tabindex="-1">Elige tu sabor</h2>
+      <p class="hint center" id="hint">Elige un tamaño y tu sabor favorito.</p>
+      <div class="car car-row">
+        <button class="arrow prev" type="button" aria-label="Ver sabores anteriores"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <div class="car-track" id="flavors" role="group" aria-label="Sabores" tabindex="0"></div>
+        <button class="arrow next" type="button" aria-label="Ver más sabores"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+      <h2 class="t-lg center">Elige tu tamaño</h2>
+      <div class="car car-row">
+        <button class="arrow prev" type="button" aria-label="Ver tamaños anteriores"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <div class="car-track" id="sizes" role="radiogroup" aria-label="Tamaños" tabindex="0"></div>
+        <button class="arrow next" type="button" aria-label="Ver más tamaños"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="actions">
+        <p class="sel" id="sel" aria-live="polite"></p>
+        <div class="act-btns">
+          <button class="btn btn-pink" id="addBtn" type="button"><svg aria-hidden="true"><use href="#i-cart"/></svg>Añadir a mi pedido</button>
+          <button class="btn btn-pink" id="buyBtn" type="button"><svg aria-hidden="true"><use href="#i-card"/></svg>Comprar ahora</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. NOSOTROS -->
+  <section class="view v-nosotros" data-view="nosotros" aria-labelledby="t-nos" hidden>
+    <div class="nos">
+      <figure class="nos-img"><img src="img/extra/cono-chocolate-nuez.webp" width="811" height="1000" alt="Cono de nieve de vainilla con cubierta de chocolate y nuez" loading="lazy"></figure>
+      <div class="nos-txt">
+        <h2 id="t-nos" class="sr-only" tabindex="-1">Nosotros</h2>
+        <article>
+          <h3 class="label">Misión</h3>
+          <p>Elaborar y comercializar nieves artesanales con leche de alta calidad e insumos 100% naturales de la Mixteca, colaborando con agricultores locales para ofrecer sabores regionales auténticos e innovadores que rescaten las tradiciones de Oaxaca.</p>
+        </article>
+        <article>
+          <h3 class="label">Visión</h3>
+          <p>Convertirse en la heladería artesanal insignia de Huajuapan de León y un referente gastronómico cultural en el estado de Oaxaca, destacando por la frescura de sus ingredientes, la originalidad de sus sabores de temporada y el impacto social positivo en el campo local.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CONTACTO -->
+  <section class="view v-contacto" data-view="contacto" aria-labelledby="t-con" hidden>
+    <div class="wrap con">
+      <div class="con-form">
+        <h2 id="t-con" class="sr-only" tabindex="-1">Contacto</h2>
+        <form id="form" novalidate>
+          <div class="row2">
+            <div class="field"><label for="f-nom">Nombre</label><input id="f-nom" name="nombre" autocomplete="given-name" required><p class="err" id="e-nom">Escribe tu nombre.</p></div>
+            <div class="field"><label for="f-ape">Apellido</label><input id="f-ape" name="apellido" autocomplete="family-name" required><p class="err" id="e-ape">Escribe tu apellido.</p></div>
+          </div>
+          <div class="field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" required><p class="err" id="e-mail">Escribe un correo válido, por ejemplo nombre@correo.com.</p></div>
+          <div class="field"><label for="f-msg">Mensaje</label><textarea id="f-msg" name="mensaje" rows="6" required></textarea><p class="err" id="e-msg">Cuéntanos en qué te ayudamos.</p></div>
+          <button class="btn btn-pink" type="submit">Enviar</button>
+        </form>
+        <div class="ok" id="formOk" hidden tabindex="-1">
+          <svg aria-hidden="true"><use href="#i-check"/></svg>
+          <p class="t-md">¡Gracias! Te responderemos pronto</p>
+          <button class="btn btn-pink" id="again" type="button">Enviar otro mensaje</button>
+        </div>
+      </div>
+      <img class="con-img" src="img/vaso/pitaya.webp" width="789" height="900" alt="Vaso de nieve de pitaya de La Mixtequita con media pitaya" loading="lazy">
+    </div>
+  </section>
+
+  <!-- 5. MI PEDIDO -->
+  <section class="view v-pedido" data-view="pedido" aria-labelledby="t-ped" hidden>
+    <div class="wrap ped">
+      <h2 id="t-ped" class="sr-only" tabindex="-1">Mi pedido</h2>
+      <ul class="items" id="items"></ul>
+      <div class="empty" id="empty" hidden>
+        <p class="t-md">Tu pedido está vacío</p>
+        <p>Elige tus sabores favoritos para empezar.</p>
+        <a class="btn btn-pink" href="#menu">Ir al menú</a>
+      </div>
+      <aside class="total" id="totalBox" aria-label="Total de tu pedido">
+        <p class="t-md tot-t"><svg class="rays" aria-hidden="true"><use href="#i-rays"/></svg>Total de tu pedido<svg class="rays flip" aria-hidden="true"><use href="#i-rays"/></svg></p>
+        <p class="amount" id="total">$0</p>
+        <button class="btn btn-pink" id="payBtn" type="button"><svg aria-hidden="true"><use href="#i-card"/></svg>Pagar ahora</button>
+      </aside>
+    </div>
+    <img class="ped-deco" src="img/copa/nanche.webp" width="517" height="820" alt="" loading="lazy">
+  </section>
+
+  <!-- CONFIRMACIÓN -->
+  <section class="view v-ok" data-view="confirmacion" aria-labelledby="t-ok" hidden>
+    <div class="wrap okbox">
+      <svg aria-hidden="true"><use href="#i-check"/></svg>
+      <h2 id="t-ok" class="t-lg" tabindex="-1">¡Pedido confirmado!</h2>
+      <p>Tu pedido <b id="okNum">LM-0000</b> por <b id="okTot">$0</b> está en preparación. Pasa por él a la nevería.</p>
+      <p class="note">Prototipo: no se realizó ningún cobro.</p>
+      <a class="btn btn-dark" href="#inicio">Volver al inicio</a>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="ftr-in">
+    <ul class="social">
+      <li><a href="https://www.facebook.com/" aria-label="Facebook de La Mixtequita"><svg aria-hidden="true"><use href="#i-fb"/></svg></a></li>
+      <li><a href="https://www.instagram.com/" aria-label="Instagram de La Mixtequita"><svg aria-hidden="true"><use href="#i-ig"/></svg></a></li>
+      <li><a href="https://www.tiktok.com/" aria-label="TikTok de La Mixtequita"><svg aria-hidden="true"><use href="#i-tt"/></svg></a></li>
+    </ul>
+    <span class="vline" aria-hidden="true"></span>
+    <a class="loc" href="https://www.google.com/maps/search/?api=1&amp;query=Huajuapan+de+Le%C3%B3n%2C+Oaxaca"><svg aria-hidden="true"><use href="#i-pin"/></svg>Ubicación</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
